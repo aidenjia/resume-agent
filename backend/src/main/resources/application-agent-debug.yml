@@ -1,0 +1,2 @@
+resume-agent:
+  match-trace-enabled: ${RESUME_AGENT_MATCH_TRACE_ENABLED:true}

@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: resume-agent
+  sql:
+    init:
+      mode: always
+      schema-locations:
+        - classpath:db/001-init.sql
+        - classpath:db/002-match.sql
+        - classpath:db/003-match-mode.sql
+        - classpath:db/004-model-settings.sql
+        - classpath:db/005-local-workspace.sql
+        - classpath:db/006-match-advice.sql
+        - classpath:db/007-conversations.sql
+        - classpath:db/008-rewrite-reviews.sql
+        - classpath:db/009-word-versions.sql
+        - classpath:db/010-confirmed-facts.sql
+  webflux:
+    problemdetails:
+      enabled: true
+    multipart:
+      max-disk-usage-per-part: 10MB
+      max-parts: 1
+
+server:
+  address: 127.0.0.1
+
+logging:
+  level:
+    org.springframework.http.codec: INFO
+    org.springframework.web.HttpLogging: INFO
+    io.agentscope.extensions.model.openai: INFO
+
+resume-agent:
+  data-directory: ${RESUME_AGENT_DATA_DIRECTORY:.resume-agent/data}
+  ocr-api-key: ${RESUME_AGENT_DEEPSEEK_OCR_API_KEY:}
+  match-task-list-enabled: ${RESUME_AGENT_MATCH_TASK_LIST_ENABLED:true}
+  match-read-only-memory-enabled: ${RESUME_AGENT_MATCH_READ_ONLY_MEMORY_ENABLED:false}
+  match-trace-enabled: ${RESUME_AGENT_MATCH_TRACE_ENABLED:false}

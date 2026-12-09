@@ -1,0 +1,2 @@
+resume-agent:
+  match-read-only-memory-enabled: ${RESUME_AGENT_MATCH_READ_ONLY_MEMORY_ENABLED:true}

@@ -1,0 +1,409 @@
+<div id="resume-review-preview">
+  <header class="review-topbar">
+    <div class="review-brand" translate="no">
+      <span class="review-brand-icon"><i data-lucide="file-text" aria-hidden="true"></i></span>
+      <span>Resume Agent</span>
+    </div>
+    <span class="review-preview-label">设计预览</span>
+  </header>
+
+  <main class="review-main">
+    <div class="review-toolbar">
+      <div class="review-title">
+        <h1>岗位分析</h1>
+        <p>内置岗位 <span class="review-source-separator" aria-hidden="true"></span> 离线样例</p>
+      </div>
+      <button class="review-run" type="button" data-run>
+        <i data-lucide="play" aria-hidden="true"></i>
+        <span data-run-label>重新运行</span>
+      </button>
+    </div>
+
+    <section class="review-sheet" aria-label="岗位原文与结论对照">
+      <div class="review-comparison" data-comparison>
+        <section class="review-column" aria-labelledby="preview-source-title">
+          <div class="review-column-heading">
+            <i data-lucide="file-text" aria-hidden="true"></i>
+            <h2 id="preview-source-title">岗位要求原文</h2>
+          </div>
+          <blockquote class="review-quote" id="preview-source-r1" data-source>
+            <span class="review-id" translate="no">R1</span>
+            <p>能追踪 Agent 工具调用</p>
+          </blockquote>
+        </section>
+
+        <section class="review-column review-conclusion" aria-labelledby="preview-result-title">
+          <div class="review-column-heading">
+            <i data-lucide="list-checks" aria-hidden="true"></i>
+            <h2 id="preview-result-title">分析结论</h2>
+          </div>
+          <p class="review-answer">候选人需要具备追踪 Agent 工具调用的能力。</p>
+          <button class="review-citation" type="button" aria-controls="preview-source-r1" aria-pressed="false" data-citation>
+            <i data-lucide="link-2" aria-hidden="true"></i>
+            <span>查看 <span translate="no">R1</span></span>
+          </button>
+        </section>
+      </div>
+
+      <div class="review-pending" data-pending hidden>
+        <div class="review-pending-track" aria-hidden="true"><span data-progress></span></div>
+        <p>正在处理内置岗位，运行完成后会显示对照结果。</p>
+      </div>
+
+      <footer class="review-footer">
+        <p class="review-status" role="status">
+          <span class="review-status-dot" aria-hidden="true"></span>
+          <span data-status>已完成</span>
+        </p>
+        <button class="review-details" type="button" aria-expanded="false" aria-controls="preview-run-trace" data-details>
+          <i data-lucide="activity" aria-hidden="true"></i>
+          <span>查看运行轨迹</span>
+          <i class="review-chevron" data-lucide="chevron-down" aria-hidden="true"></i>
+        </button>
+      </footer>
+
+      <ol class="review-trace" id="preview-run-trace" hidden data-trace>
+        <li><span>开始分析</span><code translate="no">run.started</code></li>
+        <li><span>调用岗位读取工具</span><code translate="no">tool.started · read_job_requirement</code></li>
+        <li><span>取得岗位证据</span><code translate="no">tool.completed · read_job_requirement</code></li>
+        <li><span>生成分析结论</span><code translate="no">run.completed</code></li>
+      </ol>
+    </section>
+  </main>
+</div>
+
+<style>
+  #resume-review-preview {
+    color-scheme: light;
+    --review-bg: #f6f8fa;
+    --review-paper: #ffffff;
+    --review-ink: #182432;
+    --review-muted: #596879;
+    --review-line: #dce3ea;
+    --review-accent: #1e5260;
+    --review-tint: color-mix(in srgb, var(--review-accent) 8%, var(--review-paper));
+    width: 100%;
+    background: var(--review-bg);
+    color: var(--review-ink);
+    font: 15px/1.65 "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  }
+
+  #resume-review-preview *,
+  #resume-review-preview *::before,
+  #resume-review-preview *::after { box-sizing: border-box; }
+  #resume-review-preview [hidden] { display: none !important; }
+  #resume-review-preview :is(h1, h2, p, blockquote) { margin: 0; }
+
+  #resume-review-preview .review-topbar {
+    display: flex;
+    min-height: 58px;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 0 clamp(18px, 5vw, 48px);
+    border-bottom: 1px solid var(--review-line);
+    background: var(--review-paper);
+  }
+
+  #resume-review-preview .review-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  #resume-review-preview .review-brand-icon {
+    display: grid;
+    width: 29px;
+    height: 29px;
+    place-items: center;
+    border-radius: 6px;
+    background: var(--review-accent);
+    color: var(--review-paper);
+  }
+
+  #resume-review-preview .review-preview-label,
+  #resume-review-preview .review-title p { color: var(--review-muted); font-size: 13px; }
+
+  #resume-review-preview .review-main {
+    width: min(100%, 940px);
+    margin-inline: auto;
+    padding: clamp(20px, 4vw, 38px) clamp(16px, 5vw, 48px) clamp(26px, 5vw, 46px);
+  }
+
+  #resume-review-preview .review-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+
+  #resume-review-preview .review-title h1 {
+    font-size: 27px;
+    line-height: 1.25;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  #resume-review-preview .review-title p {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 7px;
+  }
+
+  #resume-review-preview .review-source-separator {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--review-muted);
+  }
+
+  #resume-review-preview button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    min-height: 40px;
+    width: fit-content;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--review-accent);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+  }
+
+  #resume-review-preview button:focus-visible {
+    outline: 2px solid var(--review-accent);
+    outline-offset: 3px;
+  }
+
+  #resume-review-preview button svg,
+  #resume-review-preview .review-brand-icon svg,
+  #resume-review-preview .review-column-heading svg { width: 16px; height: 16px; flex: none; }
+
+  #resume-review-preview .review-run {
+    padding-inline: 14px;
+    background: var(--review-accent);
+    color: var(--review-paper);
+  }
+
+  #resume-review-preview .review-run[aria-disabled='true'] { opacity: 0.75; }
+  #resume-review-preview .review-run:hover { background: color-mix(in srgb, var(--review-accent) 91%, var(--review-ink)); }
+
+  #resume-review-preview .review-sheet {
+    overflow: hidden;
+    border: 1px solid var(--review-line);
+    border-radius: 10px;
+    background: var(--review-paper);
+  }
+
+  #resume-review-preview .review-comparison {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
+  }
+
+  #resume-review-preview .review-column {
+    min-width: 0;
+    padding: 22px clamp(15px, 3.4vw, 27px) 25px;
+  }
+
+  #resume-review-preview .review-conclusion { border-left: 1px solid var(--review-line); }
+
+  #resume-review-preview .review-column-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 13px;
+    color: var(--review-muted);
+  }
+
+  #resume-review-preview .review-column-heading h2 {
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  #resume-review-preview .review-quote {
+    padding: 13px 14px 15px;
+    border-left: 2px solid var(--review-line);
+    border-radius: 0 5px 5px 0;
+    background: var(--review-bg);
+  }
+
+  #resume-review-preview .review-quote[data-highlighted] {
+    border-left-color: var(--review-accent);
+    background: var(--review-tint);
+  }
+
+  #resume-review-preview .review-id {
+    display: inline-block;
+    margin-bottom: 6px;
+    color: var(--review-accent);
+    font: 600 12px/1.3 "Cascadia Mono", Consolas, monospace;
+  }
+
+  #resume-review-preview .review-quote p {
+    font-size: 17px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  #resume-review-preview .review-answer { max-width: 27em; overflow-wrap: anywhere; }
+
+  #resume-review-preview .review-citation {
+    min-height: 34px;
+    margin-top: 11px;
+    padding-inline: 9px;
+    border-color: var(--review-line);
+    font-size: 12px;
+  }
+
+  #resume-review-preview .review-citation:is(:hover, [aria-pressed='true']),
+  #resume-review-preview .review-details:hover { background: var(--review-tint); }
+
+  #resume-review-preview .review-footer {
+    display: flex;
+    min-height: 52px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 4px clamp(15px, 3.4vw, 26px);
+    border-top: 1px solid var(--review-line);
+  }
+
+  #resume-review-preview .review-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--review-accent);
+    font-size: 13px;
+  }
+
+  #resume-review-preview .review-status-dot {
+    width: 7px;
+    height: 7px;
+    flex: none;
+    border-radius: 50%;
+    background: currentColor;
+  }
+
+  #resume-review-preview .review-details { padding-inline: 8px; }
+  #resume-review-preview .review-details[aria-expanded='true'] .review-chevron { transform: rotate(180deg); }
+
+  #resume-review-preview .review-trace {
+    margin: 0;
+    padding: 5px clamp(15px, 3.4vw, 26px) 15px;
+    border-top: 1px solid var(--review-line);
+    list-style: none;
+  }
+
+  #resume-review-preview .review-trace li {
+    display: grid;
+    grid-template-columns: minmax(116px, 1fr) minmax(0, 2.4fr);
+    gap: 8px 14px;
+    padding-block: 9px;
+    color: var(--review-muted);
+    font-size: 13px;
+  }
+
+  #resume-review-preview .review-trace li + li { border-top: 1px solid var(--review-line); }
+  #resume-review-preview .review-trace code { color: var(--review-accent); overflow-wrap: anywhere; }
+
+  #resume-review-preview .review-pending { padding: 24px clamp(15px, 3.4vw, 27px); }
+  #resume-review-preview .review-pending p { margin-top: 11px; color: var(--review-muted); font-size: 13px; }
+
+  #resume-review-preview .review-pending-track {
+    height: 3px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--review-line);
+  }
+
+  #resume-review-preview .review-pending-track span {
+    display: block;
+    width: 20%;
+    height: 100%;
+    background: var(--review-accent);
+  }
+
+  @media (max-width: 540px) {
+    #resume-review-preview .review-comparison { grid-template-columns: minmax(0, 1fr); }
+    #resume-review-preview .review-column { padding-block: 16px 19px; }
+    #resume-review-preview .review-conclusion { border-top: 1px solid var(--review-line); border-left: 0; }
+    #resume-review-preview .review-title h1 { font-size: 24px; }
+    #resume-review-preview .review-trace li { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+
+  @media (pointer: coarse) {
+    #resume-review-preview button { min-height: 44px; }
+  }
+</style>
+
+<script>
+  (() => {
+    const preview = document.getElementById('resume-review-preview')
+    const run = preview.querySelector('[data-run]')
+    const runLabel = preview.querySelector('[data-run-label]')
+    const source = preview.querySelector('[data-source]')
+    const citation = preview.querySelector('[data-citation]')
+    const status = preview.querySelector('[data-status]')
+    const details = preview.querySelector('[data-details]')
+    const trace = preview.querySelector('[data-trace]')
+    const comparison = preview.querySelector('[data-comparison]')
+    const pending = preview.querySelector('[data-pending]')
+    const progress = preview.querySelector('[data-progress]')
+
+    function showTrace(visible) {
+      trace.hidden = !visible
+      details.setAttribute('aria-expanded', String(visible))
+    }
+
+    function highlightSource(highlighted) {
+      source.toggleAttribute('data-highlighted', highlighted)
+      citation.setAttribute('aria-pressed', String(highlighted))
+    }
+
+    citation.addEventListener('click', () => {
+      const highlighted = !source.hasAttribute('data-highlighted')
+      highlightSource(highlighted)
+      if (highlighted) source.scrollIntoView({ block: 'nearest' })
+    })
+    details.addEventListener('click', () => showTrace(trace.hidden))
+
+    run.addEventListener('click', () => {
+      if (run.getAttribute('aria-disabled') === 'true') return
+
+      run.setAttribute('aria-disabled', 'true')
+      runLabel.textContent = '运行中…'
+      comparison.hidden = true
+      pending.hidden = false
+      details.hidden = true
+      showTrace(false)
+      highlightSource(false)
+      progress.style.width = '24%'
+      status.textContent = '正在读取岗位要求…'
+
+      setTimeout(() => {
+        progress.style.width = '68%'
+        status.textContent = '正在生成分析结论…'
+      }, 320)
+
+      setTimeout(() => {
+        run.removeAttribute('aria-disabled')
+        runLabel.textContent = '重新运行'
+        pending.hidden = true
+        comparison.hidden = false
+        details.hidden = false
+        status.textContent = '已完成'
+      }, 780)
+    })
+  })()
+</script>
